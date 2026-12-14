@@ -825,6 +825,7 @@ th{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!imp
 @media(max-width:820px){.tt15{width:100%}}
 .team15>div>b{font-size:15px}.team15 small b{font-size:inherit}
 .sp15{margin-right:34px}
+.hl2 small{display:block;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
 <div class="ribbon">Concept prototype · demo data · no real transactions · v14</div>
 <div class="util"><div class="wrap ub"><button id="locb" class="locb" onclick="locM()"></button><div class="ulk"><span>Customer care <a href="tel:18000000000"><b>1800-000-0000</b></a></span><a href="#/quotes">My quotes</a><a href="#/orders">Track order</a><a href="#/credit">SAIL Credit</a><a href="#/about">About SAIL</a><a href="#/support">Help</a><a href="#/admin">SAIL staff</a><button id="langb"></button><button id="themeb" aria-label="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button></div></div></div>
@@ -1721,7 +1722,7 @@ function megaHTML(){return `<div class="megi">${kids('').map(r=>`<div class="mco
 function shell(){document.documentElement.dataset.theme=S.theme;const r=(location.hash.slice(2)||'home').split('/')[0],full=location.hash.slice(1);
   const n=S.cart.length;$('#cartb').innerHTML=ic('cart')+(n?`<span class="badge">${n}</span>`:'')+'<span class="hl">Cart</span>';
   $('#wishb').innerHTML=ic('heart')+(S.wish.length?`<span class="badge">${S.wish.length}</span>`:'')+'<span class="hl">Wishlist</span>';
-  $('#userb').innerHTML=S.user?`<span class="av">${esc((S.user.name||S.user.co).slice(0,1).toUpperCase())}</span><span class="hl2"><small>Hello, ${esc((S.user.name||S.user.co).split(' ')[0])}</small><b>Account</b></span>`:`${ic('user')}<span class="hl2"><small>Sign in</small><b>Register</b></span>`;
+  $('#userb').innerHTML=S.user?`<span class="av">${esc((S.user.co||S.user.name).slice(0,1).toUpperCase())}</span><span class="hl2"><small>Hello, ${esc(S.user.co||S.user.name)}</small><b>Account</b></span>`:`${ic('user')}<span class="hl2"><small>Sign in</small><b>Register</b></span>`;
   $('#langb').textContent=S.lang==='en'?'हिंदी':'English';$('#locb').innerHTML=`${ic('pin')}<span>Deliver to <b>${esc(locTxt())}</b></span>`;
   $('#q').placeholder='Search TMT Fe 550D, HR coil 2062, ISMC 150, kitchenware…';
   $('#qlinks').innerHTML=QL.map(([l,h])=>`<a href="${h}" class="${full===h.slice(1)?'on':''}">${l}</a>`).join('');
@@ -2051,7 +2052,7 @@ function megaHTML(){return `<div class="megi">${kids('').map(r=>`<div class="mco
 function shell(){document.documentElement.dataset.theme=S.theme;const r=(location.hash.slice(2)||'home').split('/')[0],full=location.hash.slice(1),n=S.cart.length,nq=myQuotes().filter(q=>qStatus(q)==='Quoted').length;
   $('#cartb').innerHTML=ic('doc')+(n?`<span class="badge">${n}</span>`:'')+'<span class="hl">Quote list</span>';$('#cartb').title='Quote list';
   $('#wishb').innerHTML=ic('heart')+(S.wish.length?`<span class="badge">${S.wish.length}</span>`:'')+'<span class="hl">Wishlist</span>';
-  $('#userb').innerHTML=S.user?`<span class="av">${esc((S.user.name||S.user.co).slice(0,1).toUpperCase())}</span><span class="hl2"><small>Hello, ${esc((S.user.name||S.user.co).split(' ')[0])}</small><b>Account${nq?` · ${nq} quote${nq>1?'s':''}`:''}</b></span>`:`${ic('user')}<span class="hl2"><small>Sign in</small><b>Register</b></span>`;
+  $('#userb').innerHTML=S.user?`<span class="av">${esc((S.user.co||S.user.name).slice(0,1).toUpperCase())}</span><span class="hl2"><small>Hello, ${esc(S.user.co||S.user.name)}</small><b>Account${nq?` · ${nq} quote${nq>1?'s':''}`:''}</b></span>`:`${ic('user')}<span class="hl2"><small>Sign in</small><b>Register</b></span>`;
   $('#langb').textContent=S.lang==='en'?'हिंदी':'English';$('#locb').innerHTML=`${ic('pin')}<span>Deliver to <b>${esc(locTxt())}</b></span>`;
   $('#q').placeholder='Search TMT Fe 550D, HR coil 2062, ISMC 150, kitchenware…';
   $('#qlinks').innerHTML=QL.map(([l,h])=>`<a href="${h}" class="${full===h.slice(1)?'on':''}">${l}</a>`).join('');
@@ -2900,6 +2901,18 @@ function tqSend15(){const s=QS15,t=tqText15(),id=uid('TL');DB.tleads.unshift({id
  modal(`<div class="okc">${ic('check')}</div><h3 style="text-align:center">Sent to the Digital Sales Team</h3><p class="meta" style="text-align:center;margin:6px 0 14px">Lead ${id} · ${esc(s.nit)} · ${esc(s.qty)} t. A copy is in the Tender leads list in the staff console.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn bo" href="mailto:${DST15.join(',')}?subject=${encodeURIComponent(t.sub)}&body=${encodeURIComponent(t.body)}">Also open in mail app</a><button class="btn bp" onclick="closeM()">Done</button></div>`)}
 /* admin: tender leads */
 AT.tleads=()=>`<p class="meta" style="margin-bottom:12px">Tenders sent from the Steel Tender Portal Tracker. Each is e-mailed to ${DST15.join(' and ')}.</p>${DB.tleads.length?`<div class="card tw"><table class="atb"><thead><tr><th>Lead</th><th>Tender</th><th>Products</th><th>Sent by</th><th>Status</th></tr></thead><tbody>${DB.tleads.map(l=>`<tr><td><b>${l.id}</b><div class="meta">${fmtT(l.t)}</div></td><td><b>${esc(l.nit)}</b><div class="meta">${esc(l.portal)} · ${esc(String(l.qty))} t · ${esc(l.loc)}${l.dl?' · bids by '+esc(l.dl):''}</div></td><td>${l.prods.map(esc).join(', ')||'–'}</td><td>${esc(l.by||'–')}</td><td><select onchange="DB.tleads.find(x=>x.id==='${l.id}').st=this.value;dbSave()">${['New','Assigned','Quote sent','Bid submitted','Won','Lost','Not relevant'].map(x=>`<option ${x===l.st?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`:`<div class="card empty">${ic('doc')}<h3>No tender leads yet</h3><p>Leads appear here when someone uses Query team on the Tenders page.</p></div>`}`;
+
+/* v15.1: demo identity. Accounts named "MIB" become "Demo Company"; existing sessions are signed out once;
+   a ready "Demo Company" account can be used from the sign-in box. The header greets the company. */
+const DEMO151={name:'Demo Buyer',co:'Demo Company',mobile:'9800000000',email:'buyer@democompany.in',type:'Project / EPC'};
+(()=>{const isMib=s=>/^\s*mib\s*$/i.test(s||'');
+ DB.customers.forEach(c=>{if(isMib(c.co))c.co='Demo Company';if(isMib(c.name))c.name='Demo Buyer'});
+ (DB.quotes||[]).forEach(q=>{if(isMib(q.co))q.co='Demo Company';if(q.cust&&typeof q.cust==='object'&&isMib(q.cust.co))q.cust.co='Demo Company'});
+ if(!DB.customers.some(c=>c.mobile===DEMO151.mobile))DB.customers.push({id:'CUS-DEMO',...DEMO151,br:YARDS[0][0],created:Date.now(),kyc:'Verified'});
+ if(!LS.get('demo151')){S.user=null;save('user');LS.set('demo151',1)}
+ else if(S.user&&isMib(S.user.co)){S.user.co='Demo Company';save('user')}
+ dbSave()})();
+const _dl151=drawLogin;drawLogin=function(){_dl151();if(LTAB===0){const b=$('#lgo');if(b&&!$('#demo151'))b.insertAdjacentHTML('afterend',`<button class="btn bo bw" id="demo151" style="margin-top:8px" onclick="finishLogin(DB.customers.find(c=>c.mobile==='${DEMO151.mobile}'),'Signed in')">Use the demo account (Demo Company)</button>`)}};
 
 /* ---------- Back navigation ---------- */
 let NAVH=[];
